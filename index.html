@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Haven Hotel - Welcome</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #0a0e27;
+            --secondary: #1a1f3a;
+            --accent: #c9a55a;
+            --accent-light: #e6c98f;
+            --text-dark: #0f1419;
+            --text-light: #e8e8e8;
+            --bg-glass: rgba(255, 255, 255, 0.05);
+            --glow: rgba(201, 165, 90, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Glass Morphism Navigation */
+        .navbar {
+            background: rgba(10, 14, 39, 0.7) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 14, 39, 0.95) !important;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: var(--text-light) !important;
+            margin: 0 15px;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 80%;
+        }
+
+        .nav-link:hover {
+            color: var(--accent) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.8) 0%, rgba(26, 31, 58, 0.6) 100%),
+                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200') center/cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(201, 165, 90, 0.15) 0%, transparent 50%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 5.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            letter-spacing: -2px;
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .btn-hero {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            color: var(--primary);
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(201, 165, 90, 0.3);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .btn-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-hero:hover::before {
+            left: 100%;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(201, 165, 90, 0.5);
+        }
+
+        .floating-element {
+            position: absolute;
+            z-index: 2;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-1 {
+            top: 20%;
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(201, 165, 90, 0.2), transparent);
+            border-radius: 50%;
+            animation-delay: 0s;
+        }
+
+        .float-2 {
+            top: 60%;
+            right: 15%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(201, 165, 90, 0.15), transparent);
+            border-radius: 50%;
+            animation-delay: 2s;
+        }
+
+        .float-3 {
+            bottom: 15%;
+            left: 20%;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(201, 165, 90, 0.25), transparent);
+            border-radius: 50%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            padding: 120px 0;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+            position: relative;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.2rem;
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+
+        .welcome-image {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .welcome-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(201, 165, 90, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .welcome-image:hover::after {
+            opacity: 1;
+        }
+
+        /* Featured Rooms */
+        .featured-rooms {
+            padding: 120px 0;
+            background: var(--secondary);
+        }
+
+        .room-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .room-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(201, 165, 90, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+        }
+
+        .room-card:hover::before {
+            opacity: 1;
+        }
+
+        .room-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            border-color: rgba(201, 165, 90, 0.3);
+        }
+
+        .room-card img {
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .room-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .room-card-body {
+            padding: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .room-card-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent-light);
+            margin-bottom: 15px;
+        }
+
+        .room-card-text {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .room-price {
+            color: var(--accent);
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .btn-room {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 10px 25px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-room:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        /* Features Section*/
+        .features-section {
+            padding: 120px 0;
+            background: linear-gradient(180deg, var(--secondary) 0%, var(--primary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        .feature-box:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-10px);
+            border-color: rgba(201, 165, 90, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-box:hover .feature-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .feature-box h4 {
+            color: var(--accent-light);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .feature-box p {
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: #05070f;
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-title {
+            color: var(--accent-light);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            display: block;
+            margin: 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 10px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(201, 165, 90, 0.3);
+        }
+
+        .copyright {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(201, 165, 90, 0.4);
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 165, 90, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.4rem;
+            }
+
+            .glass-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-gem"></i> LUXURY HAVEN
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="booking.html"><i class="fas fa-calendar-check"></i> Book Now</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero  -->
+    <section class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="floating-element float-1"></div>
+        <div class="floating-element float-2"></div>
+        <div class="floating-element float-3"></div>
+        <div class="hero-content">
+            <h1>LUXURY HAVEN</h1>
+            <p>WHERE ELEGANCE MEETS COMFORT</p>
+            <a href="booking.html" class="btn btn-hero">RESERVE YOUR ESCAPE</a>
+        </div>
+    </section>
+
+    <!-- Welcome  -->
+    <section class="welcome-section">
+        <div class="container">
+            <h2 class="section-title text-center">Your Sanctuary Awaits</h2>
+            <p class="section-subtitle text-center">Immerse yourself in unparalleled luxury and timeless sophistication</p>
+            <div class="glass-card">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="welcome-image">
+                            <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600" class="img-fluid" alt="Hotel Lobby">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h3 style="color: var(--accent-light); font-size: 2rem; margin-bottom: 25px;">Redefining Hospitality</h3>
+                        <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.8; margin-bottom: 20px;">
+                            At Luxury Haven, we transcend traditional hospitality to create unforgettable experiences. Our meticulously designed spaces blend contemporary aesthetics with timeless comfort, ensuring every guest feels truly exceptional.
+                        </p>
+                        <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.8; margin-bottom: 30px;">
+                            Nestled in the heart of the city's most prestigious district, we offer seamless access to cultural landmarks while providing a tranquil oasis from the urban pulse.
+                        </p>
+                        <a href="about.html" class="btn btn-room">Discover Our Story</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured  -->
+    <section class="featured-rooms">
+        <div class="container">
+            <h2 class="section-title text-center">Signature Collections</h2>
+            <p class="section-subtitle text-center">Curated spaces designed for the discerning traveler</p>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="room-card">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=400" class="card-img-top" alt="Deluxe Suite">
+                        <div class="room-card-body">
+                            <h5 class="room-card-title">Deluxe Suite</h5>
+                            <p class="room-card-text">Expansive sanctuary featuring panoramic city vistas, king-sized comfort, and cutting-edge amenities.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="room-price">INR 17000<small style="font-size: 0.9rem;">/night</small></span>
+                                <a href="room-details.html" class="btn btn-room">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="room-card">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400" class="card-img-top" alt="Executive Room">
+                        <div class="room-card-body">
+                            <h5 class="room-card-title">Executive Room</h5>
+                            <p class="room-card-text">Sophisticated workspace seamlessly integrated with luxurious relaxation zones for the modern professional.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="room-price">INR 13000<small style="font-size: 0.9rem;">/night</small></span>
+                                <a href="room-details.html" class="btn btn-room">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="room-card">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400" class="card-img-top" alt="Presidential Suite">
+                        <div class="room-card-body">
+                            <h5 class="room-card-title">Presidential Suite</h5>
+                            <p class="room-card-text">The pinnacle of opulence with breathtaking 360° views and personalized concierge services.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="room-price">INR 30000<small style="font-size: 0.9rem;">/night</small></span>
+                                <a href="room-details.html" class="btn btn-room">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="rooms.html" class="btn btn-hero">View Complete Collection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features  -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title text-center">The Luxury Haven Experience</h2>
+            <div class="row mt-5 g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-box">
+                        <i class="fas fa-wifi feature-icon"></i>
+                        <h4>Ultra-Fast WiFi</h4>
+                        <p>Gigabit connectivity throughout every corner of our property</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-box">
+                        <i class="fas fa-concierge-bell feature-icon"></i>
+                        <h4>24/7 Concierge</h4>
+                        <p>Dedicated team ready to fulfill your every wish, any time</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-box">
+                        <i class="fas fa-spa feature-icon"></i>
+                        <h4>Wellness Sanctuary</h4>
+                        <p>Infinity pool, thermal spa, and rejuvenation treatments</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-box">
+                        <i class="fas fa-utensils feature-icon"></i>
+                        <h4>Michelin Dining</h4>
+                        <p>Award-winning chefs crafting culinary masterpieces</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="footer-title"><i class="fas fa-gem"></i> LUXURY HAVEN</h5>
+                    <p style="color: rgba(255, 255, 255, 0.6); line-height: 1.8;">
+                        Where every moment is crafted to perfection. Your premier destination for uncompromising luxury and exceptional service.
+                    </p>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="footer-title">Quick Access</h5>
+                    <div class="footer-links">
+                        <a href="rooms.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem; margin-right: 8px;"></i> Our Rooms</a>
+                        <a href="about.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem; margin-right: 8px;"></i> About Us</a>
+                        <a href="gallery.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem; margin-right: 8px;"></i> Gallery</a>
+                        <a href="contact.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem; margin-right: 8px;"></i> Contact</a>
+                        <a href="booking.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem; margin-right: 8px;"></i> Reservations</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="footer-title">Connect With Us</h5>
+                    <div class="social-icons mb-4">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">
+                        <i class="fas fa-phone" style="color: var(--accent); margin-right: 8px;"></i> +91 88983 74673<br>
+                        <i class="fas fa-envelope" style="color: var(--accent); margin-right: 8px;"></i> jprathmesh581@gmail.com
+                    </p>
+                </div>
+            </div>
+            <div class="copyright">
+    &copy; 2025 Luxury Haven Hotel. All Rights Reserved. | Crafted with 
+    <i class="fas fa-heart" style="color: var(--accent);"></i> by Prathmesh Jadhav
+</div>
+
+</div>
+</footer>
+
+<!-- Scroll Top -->
+<div class="scroll-top" id="scrollTop">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    window.addEventListener("scroll", function() {
+        const navbar = document.querySelector(".navbar");
+        if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+    });
+
+    const scrollTopBtn = document.getElementById("scrollTop");
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+            scrollTopBtn.classList.add("show");
+        } else {
+            scrollTopBtn.classList.remove("show");
+        }
+    });
+
+    scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+</script>
+</body>
+</html>
